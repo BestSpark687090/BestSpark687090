@@ -325,6 +325,11 @@ async function loadGames() {
     } else if (source === "brg") {
       await openGame(decodedName, url);
     } else if (source === "ports") {
+      if (url.includes("/ggxxacpr/")) {
+        // Needs cross-origin isolation (SharedArrayBuffer), which it can't get inside this page's iframe
+        window.open(url);
+        return;
+      }
       await openDirectGame(decodedName, url);
     } else {
       const realHref = rot13(href);

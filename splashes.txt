@@ -11,3 +11,9 @@ yes this is meant to look like<br><rot13ns>zvarpensg</rot13ns> splash text
 i know this isn't the best design,<br>but at least it works!
 tip: you can change the site's colors<br>in the settings!<br>it's in the bottom right.
 check out sparky, the walmart ai,<br>at /sparky/,<br>username and password is "sparky".
+mmm diet dr pepper
+# why a :3? idk, why not.
+:3
+Scientists reveal the <span style="border-radius:5px;background:white;color:black;padding: 5px;">hi</span>
+would you guys still use this website if it was a worm<br><span class="subtext">(i mean like a real life worm, not a computer worm)
+if the splash text clips into the title then my bad<br>my code's janky at times
