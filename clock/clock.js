@@ -1,5 +1,6 @@
 let timesEscapePressed = 0;
 let clockOn = false;
+let onekoOn = false;
 let iframe = document.createElement("iframe");
 iframe.src = "/clock/index.html";
 iframe.classList.add("clock-frame");
@@ -29,9 +30,16 @@ document.addEventListener("keyup", function (e) {
       //document.querySelector(".clock-frame").remove();
     }
   }
-  if (e.code == "KeyC") {
+  if (e.ctrlKey && e.altKey &&e.code == "KeyC") {
     alert(
       "this is meant to give you about:blank. not implemented yet - bestspark",
     );
+  }
+  if (e.code == "KeyO" && e.altKey && !onekoOn){
+    onekoOn = true;
+    fetch("/oneko.js")
+      .then(t => t.text()) // lowk just copying this from vencord's thing
+      .then(x => x.replace("./oneko.gif","/oneko.gif").replace("(isReducedMotion)", "(false)"))
+      .then(eval);
   }
 });

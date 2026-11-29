@@ -17,3 +17,4 @@ mmm diet dr pepper
 Scientists reveal the <span style="border-radius:5px;background:white;color:black;padding: 5px;">hi</span>
 would you guys still use this website if it was a worm<br><span class="subtext">(i mean like a real life worm, not a computer worm)
 if the splash text clips into the title then my bad<br>my code's janky at times
+<kbd>ctrl + alt + o</kbd> to oneko (lil cat)
