@@ -4,7 +4,7 @@
 // We can't use lowercase splashjs because that would be confused with the function name.
 
 let splashJS = {
-  version: "1.0.2-SPRK",
+  version: "1.0.3-SPRK",
   isDOMLoaded: false,
 };
 console.log(
@@ -235,7 +235,7 @@ async function splashjs(options = {}) {
     xPos = target.offsetLeft + target.offsetWidth + translate.x;
 
     splash.style.left = `${xPos - splash.offsetWidth / 2}px`;
-    splash.style.top = `${yPos - splash.offsetHeight}px`;
+    splash.style.top = `${yPos - (splash.offsetHeight / 2)}px`;
   }
   if (target.complete && target.naturalWidth > 0) {
     setStuff(splash, target);
