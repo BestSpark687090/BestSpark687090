@@ -239,6 +239,7 @@ try {
   document.querySelector(".pxy1").href = link + "/pxy/";
   document.querySelector(".pxy2").href = link + "/sjp/";
   document.querySelector(".gmslink").href = link + "/games/";
+  document.querySelector(".vtxlink").href = link + "/vortex/";
 } catch (e) {
   console.log("can't find an element! oh well.");
 }
