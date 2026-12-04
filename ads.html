@@ -78,8 +78,34 @@
       <br />
       <br />
       <label for="autoRefresh">Auto Refresh (Refreshes every 7 seconds)</label>
+      <input
+        type="checkbox"
+        id="autoRefresh"
+        onclick="
+          localStorage.setItem('autoRefresh', this.checked ?? false);
+          setTimeout(function (e) {
+            location.reload();
+          }, 7000);
+        "
+      />
       <span class="subtext">(Maybe you could try clicking the ads?)</span>
-      <button id="reward-btn" hidden>Watch an ad to unlock</button>
+      <br />
+      <label for="showAds">Load the ads below</label> 
+      <span class="subtext">(<b>WARNING:</b> may contain inappropriate ads!!!)</span>
+      <input
+        type="checkbox"
+        id="showAds"
+        onclick="
+          localStorage.setItem('showAds', this.checked);
+          location.reload();
+        "
+      />
+      <script>
+        document.getElementById("showAds").checked =
+          localStorage.getItem("showAds") == "true";
+      </script>
+      <br />
+      <button id="reward-btn" hidden>Rewarded ad button</button>
 <script>
   function withRewarded(fn) {
     if (window.reviq && window.reviq.rewarded) fn(window.reviq.rewarded);
@@ -107,17 +133,19 @@
     prepare();
   });
 </script>
-      <input
-        type="checkbox"
-        id="autoRefresh"
-        onclick="
-          localStorage.setItem('autoRefresh', this.checked ?? false);
-          setTimeout(function (e) {
-            location.reload();
-          }, 7000);
-        "
-      />
     </div>
+    <script>
+      // Ads are off unless turned on (checkbox above, or ?ads in the URL).
+      // When off, open a <template> so everything until the matching
+      // </template> below is parsed as inert markup: none of the ad scripts
+      // in the div run or get fetched.
+      if (
+        localStorage.getItem("showAds") != "true" &&
+        !new URLSearchParams(location.search).has("ads")
+      ) {
+        document.write("<template>");
+      }
+    </script>
     <div class="ads">
       <script>
         atOptions = {
@@ -410,11 +438,24 @@ l.parentNode.insertBefore(s, l);
 })({})
 </script>
     </div>
+    <!-- Closes the <template> opened when ads are off; ignored otherwise. -->
+    </template>
     <a
       href="https://www.profitablecpmratenetwork.com/ewjwc6jq?key=1b674b8d645945fe74c57c97aa697498"
     >
       SmartLink (click if you want, i dont recommend it tho)
     </a>
+    <!-- REVIQ ads, screw it -->
+    <div data-ad="interstitial-1" />
+<div data-ad="video" />
+<div data-ad="billboard-1" />
+<div data-ad="right-rail-2" />
+<div data-ad="left-rail-2" />
+<div data-ad="right-rail-1" />
+<div data-ad="left-rail-1" />
+<div data-ad="leaderboard-1" />
+<div data-ad="mobile-unit-1" />
+<div data-ad="anchor" />
     <script defer>
       if (localStorage.getItem("autoRefresh") == "true") {
         document.querySelector("#autoRefresh").checked = true;
