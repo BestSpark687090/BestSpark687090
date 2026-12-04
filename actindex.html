@@ -217,6 +217,34 @@
             <span class="subtext">
               (Makes me money if you want to support me)
             </span>
+          <button id="reward-btn" hidden>alternate method: rewarded ads >:)</button>
+<script>
+  function withRewarded(fn) {
+    if (window.reviq && window.reviq.rewarded) fn(window.reviq.rewarded);
+    else window.addEventListener("reviq:rewarded-ready",
+      function () { fn(window.reviq.rewarded); }, { once: true });
+  }
+
+  withRewarded(function (rewarded) {
+    var btn = document.getElementById("reward-btn");
+
+    function prepare() {
+      rewarded.load().then(function (ready) { btn.hidden = false; });
+    }
+
+    btn.addEventListener("click", function () {
+      btn.hidden = true;
+      rewarded.show().then(function (result) {
+        if (result.granted) {
+          // give the user their reward here
+        }
+        prepare(); // get the next ad ready
+      });
+    });
+
+    prepare();
+  });
+</script>
           </div>
           <!-- <a
           href="https://script.google.com/macros/s/AKfycbwlnILGQ9VHBYoBeqtsY0_AmRWNknwqVv_LrTO7E9-e_d3G9pY-C8v9uf3ZqQKEGkRX9w/exec"
