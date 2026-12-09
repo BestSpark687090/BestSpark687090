@@ -275,3 +275,4 @@ document.addEventListener("DOMContentLoaded", function () {
   a.innerHTML = '<img src="/settings.svg" height="50">';
   document.body.appendChild(a);
 });
+// h
