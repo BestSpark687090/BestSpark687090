@@ -1,7 +1,48 @@
-import games from "/games/sd/cards-data.js";
-import brggames from "./brggames.js";
-import zones from "https://cdn.jsdelivr.net/gh/freebuisness/assets@latest/zones.json" with { type: "json" };
-import portedgames from "/games/ports/games.json" with { type: "json" };
+// Load each data source on its own so one failing (404, CDN down, bad JSON)
+// doesn't take the whole games page down with it. Failures fall back to empty.
+async function safeImport(path, fallback) {
+  try {
+    const mod = await import(path);
+    return mod.default ?? fallback;
+  } catch (e) {
+    console.warn(`Failed to load ${path}, using empty fallback`, e);
+    return fallback;
+  }
+}
+
+// Fetch JSON as text and tolerate sloppy upstream edits (e.g. trailing commas,
+// which gn-math's zones.json has had). Falls back if it's still unparseable.
+async function safeJson(url, fallback) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    try {
+      return JSON.parse(text);
+    } catch {
+      return JSON.parse(text.replace(/,(\s*[}\]])/g, "$1"));
+    }
+  } catch (e) {
+    console.warn(`Failed to load ${url}, using empty fallback`, e);
+    return fallback;
+  }
+}
+
+const [games, brggamesRaw, zonesRaw, portedgamesRaw] = await Promise.all([
+  safeImport("/games/sd/cards-data.js", []),
+  safeImport("./brggames.js", { normal: [], special: [] }),
+  safeJson(
+    "https://cdn.jsdelivr.net/gh/freebuisness/assets@latest/zones.json",
+    [],
+  ),
+  safeJson("/games/ports/games.json", []),
+]);
+const zones = Array.isArray(zonesRaw) ? zonesRaw : [];
+const portedgames = Array.isArray(portedgamesRaw) ? portedgamesRaw : [];
+const brggames = {
+  normal: brggamesRaw?.normal ?? [],
+  special: brggamesRaw?.special ?? [],
+};
 // idk i think i need this, idk why
 window.maeExportApis_ = () => ({});
 const hostname = location.hostname.split(".").slice(-2).join(".");
@@ -256,10 +297,10 @@ async function loadGames() {
   }));
 
   const gnEntries = zones
-    .filter((z) => z.id >= 0 && z.id !== 596)
+    .filter((z) => z && z.id >= 0 && z.id !== 596 && z.name && z.url)
     .map((z) => ({
       name: z.name,
-      imgSrc: z.cover.replace("{COVER_URL}", COVER_URL),
+      imgSrc: (z.cover ?? "").replace("{COVER_URL}", COVER_URL),
       source: "gn",
       url: z.url.replace("{HTML_URL}", HTML_URL),
     }));
