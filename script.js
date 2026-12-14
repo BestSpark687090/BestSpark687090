@@ -241,6 +241,7 @@ try {
   document.querySelector(".pxymain").href = link + "/sjp/";
   document.querySelector(".gmslink").href = link + "/games/";
   document.querySelector(".vtxlink").href = link + "/vortex/";
+  document.querySelector(".sprksimain").href = link + "/sprksi/";
 } catch (e) {
   console.log("can't find an element! oh well.");
 }
