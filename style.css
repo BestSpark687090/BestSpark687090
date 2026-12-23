@@ -20,8 +20,8 @@
 @font-face {
   font-family: "ROT13";
   src:
-    url("rot13.woff2") format("woff2"),
-    url("rot13.ttf") format("truetype");
+    url("r13.woff2") format("woff2"),
+    url("r13.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
 }
