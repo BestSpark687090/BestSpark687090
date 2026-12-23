@@ -366,7 +366,13 @@ async function loadGames() {
     } else if (source === "brg") {
       await openGame(decodedName, url);
     } else if (source === "ports") {
-      if (url.includes("/ggxxacpr/")) {
+      // Document-Isolation-Policy (set in server.js) isolates a framed page, but only in desktop Chromium 137+
+      const ua = navigator.userAgentData;
+      const canIsolateFrame =
+        ua &&
+        !ua.mobile &&
+        ua.brands.some((b) => b.brand === "Chromium" && +b.version >= 137);
+      if (!canIsolateFrame && (url.includes("/ggxxacpr/")||url.includes("/mbaacc/")||url.includes("sonicheroes"))) {
         // Needs cross-origin isolation (SharedArrayBuffer), which it can't get inside this page's iframe
         window.open(url);
         return;
